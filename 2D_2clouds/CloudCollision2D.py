@@ -74,6 +74,16 @@ def apply_BC(U):
     U[:,:,0]=U[:,:,-2]
     U[:,:,-1]=U[:,:,1]
     return U
+def apply_BC_outflow(U):
+    """Apply zero gradient outflow boundary conditions. 
+    U has shape (nvar,ny,nx) with one ghost-cell layer"""
+    # copy the nearst cells into left and right ghost cells
+    U[:,:,0]=U[:,:,1]
+    U[:,:,-1]=U[:,:,-2]
+    # copy nearest cells into bottom and top ghost cells
+    U[:,0,:]=U[:,1,:]
+    U[:,-1,:]=U[:,-2,:]
+    return U
 #-----------------------
 # 2D CFL
 #-----------------------
@@ -93,11 +103,14 @@ def twoD_dt(U,delta_x,delta_y,GAMMA,CFLv,c_x=None,c_y=None):
 #----------------------------
 # W=[rho,u,v,p] Primitive Variables; U=[rho, rho*u, rho*v, E] conservative Variables
 #----------------------------
-def cons_to_prim(U,GAMMA):
-    rho=np.maximum(U[0],1e-12)
+RHO_FLOOR=1e-12
+P_FLOOR=1e-12
+def cons_to_prim(U,GAMMA,rho_floor=RHO_FLOOR, p_floor=P_FLOOR):
+    rho=np.maximum(U[0],rho_floor)
     u=U[1]/rho
     v=U[2]/rho
-    p=(GAMMA-1.0)*(U[3]-0.5*rho*(u**2+v**2))
+    p_raw=(GAMMA-1.0)*(U[3]-0.5*rho*(u**2+v**2))
+    p=np.maximum(p_raw,p_floor)
 
     W=np.zeros_like(U)
     W[0]=rho
@@ -221,24 +234,24 @@ def get_godunov_update(U,dx,dy,Gamma):
 #------------------
 # advance
 #-----------------
-def advance(U, dt, dx, dy, Gamma):
+def advance(U, dt, dx, dy, Gamma,bc_func=apply_BC):
     # predict
     L_U0 = get_godunov_update(U, dx, dy, Gamma) 
     U1 = U + dt * L_U0
-    U1 = apply_BC(U1)
+    U1 = bc_func(U1)
     # correct
     L_U1 = get_godunov_update(U1, dx, dy, Gamma)
     U_new = 0.5 * U + 0.5 * (U1 + dt * L_U1)
-    U_new = apply_BC(U_new)
+    U_new = bc_func(U_new)
     return U_new    
 #---------------
 # step
 #--------------
-def step(state, dt, dx, dy, Gamma):
+def step(state, dt, dx, dy, Gamma,bc_func=apply_BC):
     U = state['U']
     t = state['t']
-    U_new = advance(U, dt, dx, dy, Gamma)
-    U_new = apply_BC(U_new)
+    U_new = advance(U,dt,dx,dy,Gamma,bc_func=bc_func)
+    U_new = bc_func(U_new)
     state['U'] = U_new
     state['t'] = t + dt
     return state    
