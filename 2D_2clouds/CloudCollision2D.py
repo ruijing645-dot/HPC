@@ -136,7 +136,7 @@ def minmod(a, b):
 #----------------------
 # reconstruct
 #----------------------
-def reconstruct(W,axis):
+def reconstruct(W,axis,periodic=True):
     nvar,num_y,num_x=W.shape
     WL=np.zeros_like(W)
     WR=np.zeros_like(W)
@@ -144,10 +144,20 @@ def reconstruct(W,axis):
         if axis ==1:
             dL=W[v_index,:,:]-np.roll(W[v_index,:,:],1,axis=1)
             dR=np.roll(W[v_index,:,:],-1,axis=1)-W[v_index,:,:]
+            slope_axis=0
         else:
             dL=W[v_index,:,:]-np.roll(W[v_index,:,:],1,axis=0)
             dR=np.roll(W[v_index,:,:],-1,axis=0)-W[v_index,:,:]
+            slope_axis=1
         slope=minmod(dL,dR)
+        if not periodic:
+            # Set the slopes in the ghost cells to zero
+            if slope_axis==0:
+                slope[0,:]=0
+                slope[-1,:]=0
+            else:
+                slope[:,0]=0
+                slope[:,-1]=0
         WL[v_index,:,:]=W[v_index,:,:]-0.5*slope
         WR[v_index,:,:]=W[v_index,:,:]+0.5*slope
     return WL,WR
@@ -191,35 +201,86 @@ def hll_flux(UL, UR,GAMMA,dirc):
         velL, velR = WL[1], WR[1]
         SL = np.minimum(velL - cL, velR - cR)
         SR = np.maximum(velL + cL, velR + cR)
-    else:       
+    elif dirc == 1:       
         vL, vR = WL[2], WR[2]
         SL = np.minimum(vL - cL, vR - cR)
         SR = np.maximum(vL + cL, vR + cR)
+    else:
+        raise ValueError("dirc must be 0 (x) or 1 (y)")
     F_hll = np.zeros_like(FL)
     denom = np.maximum(SR - SL, 1e-12)
     for i in range(4):
-        F_center = (SR * FL[i] - SL * FR[i] + SL * SR * (UR_cons[i] - UL_cons[i])) / denom
+        F_center = (SR*FL[i]- SL*FR[i] + SL*SR*(UR_cons[i] - UL_cons[i])) / denom
         F_hll[i]=np.where(SL >= 0, FL[i], 
                    np.where(SR <= 0, FR[i], F_center))
     return F_hll
+#-----------------
+#Hllc
+#-----------------
+def hllc_flux(UL,UR,GAMMA,dirc):
+    WL,FL = get_flux(UL, GAMMA, dirc)
+    WR,FR = get_flux(UR, GAMMA, dirc)
+    rhoL,uL, vL, pL = WL
+    rhoR,uR,vR,pR=WR
+    # Normal and tangential velocities
+    if dirc == 0:
+        vnL, vnR = uL, uR
+    elif dirc == 1:
+        vnL, vnR = vL, vR
+    else:
+        raise ValueError("dirc must be 0 (x) or 1 (y)")
+    cL, cR = get_sound_speed(WL, GAMMA), get_sound_speed(WR, GAMMA)
+    # Left and right wave speeds
+    SL = np.minimum(vnL-cL, vnR-cR)
+    SR = np.maximum(vnL+cL, vnR+cR)
+    # Contact wave speed
+    tiny=1e-12
+    den=rhoL*(SL-vnL)-rhoR*(SR-vnR)
+    den=np.where(np.abs(den)>tiny,den,tiny)
+    SM = (pR-pL+ rhoL*vnL*(SL-vnL)- rhoR*vnR*(SR-vnR))/den
+    # Star region densities
+    rho_ML= rhoL*(SL-vnL)/np.where(np.abs(SL-SM)>tiny,SL-SM,tiny)
+    rho_MR = rhoR*(SR-vnR)/np.where(np.abs(SR-SM)>tiny,SR-SM,tiny)
+    p_ML = pL + rhoL * (SL-vnL) * (SM-vnL)
+    p_MR = pR + rhoR * (SR-vnR) * (SM-vnR)
+    # dirc
+    if dirc == 0:
+        u_starL, v_starL = SM, vL
+        u_starR, v_starR = SM, vR
+    elif dirc == 1:
+        u_starL, v_starL = uL, SM
+        u_starR, v_starR = uR, SM
+    else:
+        raise ValueError("dirc must be 0 (x) or 1 (y)")
+    # Star region energies
+    EL,ER= UL[3],UR[3]
+    E_starL = ((SL-vnL)*EL-pL*vnL+p_ML*SM)/np.where(np.abs(SL-SM)>tiny, SL-SM, -tiny)
+    E_starR = ((SR-vnR)*ER-pR*vnR+p_MR*SM) /np.where(np.abs(SR-SM)>tiny, SR-SM, tiny)
+    # Star region conservative states
+    U_starL = np.array([rho_ML,rho_ML*u_starL,rho_ML*v_starL,E_starL])
+    U_starR = np.array([rho_MR,rho_MR*u_starR,rho_MR*v_starR,E_starR])
+    # Star region fluxes
+    F_starL = FL + SL*(U_starL-UL)
+    F_starR = FR + SR*(U_starR-UR)
+    F_hllc = np.zeros_like(FL)
+    for i in range(4):
+        F_hllc[i] = np.where(SL >= 0, FL[i],
+                            np.where(SR <= 0, FR[i],np.where(SM >= 0, F_starL[i], F_starR[i])))
+    return F_hllc
 #------------------
 # get godunov update 
 #------------------
-def get_godunov_update(U,dx,dy,Gamma):
+def get_godunov_update(U,dx,dy,Gamma,bc_func=apply_BC):
+    periodic=(bc_func==apply_BC)
     W=cons_to_prim(U,Gamma)
     # x direction
-    WLx, WRx = reconstruct(W, axis=2)
-    Fx = hll_flux(
-        prim_to_cons(WRx, Gamma),
-        prim_to_cons(np.roll(WLx, -1, axis=2), Gamma),
-        Gamma, dirc=0
-    )
+    WLx,WRx=reconstruct(W,axis=2,periodic=periodic)
+    Fx=hll_flux(prim_to_cons(WRx,Gamma),prim_to_cons(np.roll(WLx,-1,axis=2), Gamma),Gamma, dirc=0)
     # y direction
-    WLy, WRy = reconstruct(W, axis=1)
-    Fy = hll_flux(prim_to_cons(WRy, Gamma), prim_to_cons(np.roll(WLy, -1, axis=1), Gamma), Gamma, dirc=1)
-    div_Fx = (Fx[:, 1:-1, 1:-1] - Fx[:, 1:-1, :-2]) / dx
-
-    div_Fy = (Fy[:, 1:-1, 1:-1] - Fy[:, :-2, 1:-1]) / dy
+    WLy,WRy=reconstruct(W,axis=1,periodic=periodic)
+    Fy = hll_flux(prim_to_cons(WRy,Gamma),prim_to_cons(np.roll(WLy,-1,axis=1),Gamma),Gamma, dirc=1)
+    div_Fx=(Fx[:,1:-1,1:-1]-Fx[:,1:-1,:-2])/dx
+    div_Fy=(Fy[:,1:-1,1:-1]-Fy[:,:-2,1:-1])/dy
     # 
     L_U = np.zeros_like(U)
     L_U = np.zeros_like(U)
@@ -236,12 +297,12 @@ def get_godunov_update(U,dx,dy,Gamma):
 #-----------------
 def advance(U, dt, dx, dy, Gamma,bc_func=apply_BC):
     # predict
-    L_U0 = get_godunov_update(U, dx, dy, Gamma) 
-    U1 = U + dt * L_U0
+    L_U0 = get_godunov_update(U, dx, dy, Gamma, bc_func=bc_func) 
+    U1 = U + dt*L_U0
     U1 = bc_func(U1)
     # correct
-    L_U1 = get_godunov_update(U1, dx, dy, Gamma)
-    U_new = 0.5 * U + 0.5 * (U1 + dt * L_U1)
+    L_U1 = get_godunov_update(U1, dx, dy, Gamma, bc_func=bc_func)
+    U_new = 0.5*U+0.5*(U1 + dt*L_U1)
     U_new = bc_func(U_new)
     return U_new    
 #---------------
