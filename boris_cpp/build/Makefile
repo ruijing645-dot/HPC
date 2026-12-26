@@ -139,6 +139,19 @@ boris_cpp/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/boris_cpp.dir/build.make CMakeFiles/boris_cpp.dir/build
 .PHONY : boris_cpp/fast
 
+#=============================================================================
+# Target rules for targets named run_tests
+
+# Build rule for target.
+run_tests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 run_tests
+.PHONY : run_tests
+
+# fast build rule for target.
+run_tests/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/run_tests.dir/build.make CMakeFiles/run_tests.dir/build
+.PHONY : run_tests/fast
+
 src/bindings.o: src/bindings.cpp.o
 .PHONY : src/bindings.o
 
@@ -172,6 +185,7 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... test"
+	@echo "... run_tests"
 	@echo "... boris_cpp"
 	@echo "... src/bindings.o"
 	@echo "... src/bindings.i"

@@ -29,6 +29,7 @@ set(BORIS_NOTEBOOK_TESTS
     test_04_prediction_first.ipynb
     test_05_prediction_second.ipynb
     test_06_correction.ipynb
+    test_07_uniform_plasma_setup.ipynb
 )
 foreach(test_file IN LISTS BORIS_NOTEBOOK_TESTS)
     get_filename_component(test_name "${test_file}" NAME_WE)
@@ -44,4 +45,12 @@ add_test(NAME test_yee_simulation COMMAND ${Python3_EXECUTABLE}
     "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_yee.py")
 set_tests_properties(test_yee_simulation PROPERTIES
     ENVIRONMENT "BORIS_MODULE_DIR=$<TARGET_FILE_DIR:boris_cpp>"
+)
+
+# Run the registered CTest suite as part of the default build.
+add_custom_target(run_tests ALL
+    COMMAND ${CMAKE_CTEST_COMMAND} --output-on-failure
+    DEPENDS boris_cpp
+    WORKING_DIRECTORY ${CMAKE_BINARY_DIR}
+    USES_TERMINAL
 )

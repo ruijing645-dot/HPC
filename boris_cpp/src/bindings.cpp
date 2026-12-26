@@ -12,6 +12,7 @@
 #include "boris/simulation/function.hpp"
 #include "boris/simulation/prediction_first.hpp"
 #include "boris/simulation/prediction_second.hpp"
+#include "boris/simulation/runner.hpp"
 #include "boris/simulation/simulation_types.hpp"
 
 namespace py = pybind11;
@@ -136,4 +137,25 @@ PYBIND11_MODULE(boris_cpp, module) {
         .def_readonly("electric", &boris::CorrectionResult::electric);
     module.def("correct_fields", &boris::correct_fields, py::arg("grid"), py::arg("input"),
                py::arg("dt"), py::arg("eta"), py::arg("nu"));
+
+    py::class_<boris::SimulationState>(module, "SimulationState")
+        .def(py::init<>())
+        .def_readwrite("electric", &boris::SimulationState::electric)
+        .def_readwrite("magnetic", &boris::SimulationState::magnetic)
+        .def_readwrite("particles", &boris::SimulationState::particles);
+    py::class_<boris::EnergySnapshot>(module, "EnergySnapshot")
+        .def_readonly("time", &boris::EnergySnapshot::time)
+        .def_readonly("particle_kinetic", &boris::EnergySnapshot::particle_kinetic)
+        .def_readonly("electric_field", &boris::EnergySnapshot::electric_field)
+        .def_readonly("magnetic_field", &boris::EnergySnapshot::magnetic_field)
+        .def_readonly("total", &boris::EnergySnapshot::total);
+    py::class_<boris::SimulationResult>(module, "SimulationResult")
+        .def_readonly("final_state", &boris::SimulationResult::final_state)
+        .def_readonly("energy_history", &boris::SimulationResult::energy_history);
+    module.def("calculate_energy", &boris::calculate_energy,
+               py::arg("grid"), py::arg("state"), py::arg("time") = 0.0);
+    module.def("run_simulation", &boris::run_simulation,
+               py::arg("grid"), py::arg("initial_state"), py::arg("steps"), py::arg("dt"),
+               py::arg("constants") = boris::default_constants,
+               py::call_guard<py::gil_scoped_release>());
 }

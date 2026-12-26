@@ -60,7 +60,7 @@ inline PredictionResult predict_second(const PeriodicGrid& grid, const Predictio
         const Vec3 electric = interpolate_electric_cic(grid, result.electric_half, half_position);
         const Vec3 magnetic = interpolate_magnetic_cic(grid, magnetic_half, half_position);
         push(particle, dt, electric, magnetic);
-        Vec3 next_position = add(old_position, multiply(particle.velocity, dt));
+        Vec3 next_position = add(half_position, multiply(particle.velocity, 0.5 * dt));
         next_position.y = old_position.y;
         next_position.z = old_position.z;
         particle.position = grid.wrap_position(next_position);

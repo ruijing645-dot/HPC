@@ -40,7 +40,7 @@ inline void push(Particle& particle, double dt, const UniformMesh& mesh) {
     const Vec3 electric = mesh.electric_field(half_position);
     const Vec3 magnetic = mesh.magnetic_field(half_position);
     push(particle, dt, electric, magnetic);
-    particle.position = add(half_position, multiply(particle.velocity, dt));
+    particle.position = add(half_position, multiply(particle.velocity, 0.5 * dt));
     particle.position.y = half_position.y;
     particle.position.z = half_position.z;
 

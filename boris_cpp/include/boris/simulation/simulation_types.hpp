@@ -34,4 +34,23 @@ struct CorrectionResult {
     YeeField electric;
 };
 
+struct SimulationState {
+    YeeField electric;
+    YeeField magnetic;
+    std::vector<Particle> particles;
+};
+
+struct EnergySnapshot {
+    double time = 0.0;
+    double particle_kinetic = 0.0;
+    double electric_field = 0.0;
+    double magnetic_field = 0.0;
+    double total = 0.0;
+};
+
+struct SimulationResult {
+    SimulationState final_state;
+    std::vector<EnergySnapshot> energy_history;
+};
+
 }  // namespace boris
