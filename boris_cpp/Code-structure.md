@@ -72,7 +72,7 @@
     - faraday.hpp：法拉第方程的磁场更新
     - prediction_first.hpp、prediction_second.hpp：两次预测步骤
     - correction.hpp：场校正步骤
-    - field_operators.hpp：curl 和 Laplacian 等二维场算子
+    - field_operators.hpp：1D3V Yee 网格上的 curl、gradient 和 Laplacian 算子
 
 7. test_boris.hpp:
 ------

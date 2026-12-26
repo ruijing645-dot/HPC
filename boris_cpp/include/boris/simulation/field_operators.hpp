@@ -4,70 +4,70 @@
 #include <vector>
 
 #include "boris/core/grid_utils.hpp"
+#include "boris/core/yee_field.hpp"
 
 namespace boris {
 
-// Curl for a 2D3V field: all three vector components are kept, while d/dz=0.
-// \nable xF=(\partial_y F_z-\partial_z F_y,\partial_z F_x-\partial_x F_z,\partial_x F_y-\partial_y F_x)
-// then with d/dz =0 -> (\partial_y F_z, -\partial_x F_z, \partial_x F_y-\partial_y F_x)
-//const std::size_t c = grid.index(i, j, 0); extract all index as z's direction is only one cell, thus, just let it's z all in 0 index
-inline std::vector<Vec3> curl_periodic(const PeriodicGrid& grid,
-                                       const std::vector<Vec3>& field) {
-    if (field.size() != grid.size()) throw std::invalid_argument("field array must match grid size");
-    const Vec3 dx = grid.spacing();
-    std::vector<Vec3> result(grid.size());
+// 1D Yee curl(E) on B locations: curl(E)=(0,-dEz/dx,dEy/dx).
+inline YeeField curl_electric_to_magnetic(const PeriodicGrid& grid, const YeeField& electric) {
+    electric.validate_size(grid.size(), "electric field arrays must match grid size");
+    const double dx = grid.spacing().x;
+    YeeField result(grid.size());
     for (int i = 0; i < grid.cells[0]; ++i) {
-        for (int j = 0; j < grid.cells[1]; ++j) {
-            const std::size_t c = grid.index(i, j, 0);
-            const Vec3 xp = field[grid.index(i + 1, j, 0)];
-            const Vec3 xm = field[grid.index(i - 1, j, 0)];
-            const Vec3 yp = field[grid.index(i, j + 1, 0)];
-            const Vec3 ym = field[grid.index(i, j - 1, 0)];
-            result[c] = {(yp.z - ym.z) / (2.0 * dx.y),
-                         -(xp.z - xm.z) / (2.0 * dx.x),
-                         (xp.y - xm.y) / (2.0 * dx.x) - (yp.x - ym.x) / (2.0 * dx.y)};
-        }
-    }
-    return result;
-}
-// Here periodic - grid.index change let index warp into the box if it is outside box
-// 中心差分近似
-inline std::vector<Vec3> gradient_periodic(const PeriodicGrid& grid,
-                                           const std::vector<double>& field) {
-    if (field.size() != grid.size()) throw std::invalid_argument("field array must match grid size");
-    const Vec3 dx = grid.spacing();
-    std::vector<Vec3> result(grid.size());
-    for (int i = 0; i < grid.cells[0]; ++i) {
-        for (int j = 0; j < grid.cells[1]; ++j) {
-            const std::size_t c = grid.index(i, j, 0);
-            result[c] = {(field[grid.index(i + 1, j, 0)] - field[grid.index(i - 1, j, 0)]) / (2.0 * dx.x),
-                         (field[grid.index(i, j + 1, 0)] - field[grid.index(i, j - 1, 0)]) / (2.0 * dx.y), 0.0};
-        }
+        const std::size_t c = grid.index(i, 0, 0);
+        const std::size_t next = grid.index(i + 1, 0, 0);
+        result.x[c] = 0.0;
+        result.y[c] = -(electric.z[next] - electric.z[c]) / dx;
+        result.z[c] = (electric.y[next] - electric.y[c]) / dx;
     }
     return result;
 }
 
-// Component-wise Laplacian in the x-y plane; z derivatives are zero.
-// \partial^2 f/\partial y^2 = (f_{i,j+1}-2 f_{i,j}+f_{i,j-1})/\nabla^2 y^2
-inline std::vector<Vec3> laplacian_periodic(const PeriodicGrid& grid,
-                                            const std::vector<Vec3>& field) {
-    if (field.size() != grid.size()) throw std::invalid_argument("field array must match grid size");
-    const Vec3 dx = grid.spacing();
-    std::vector<Vec3> result(grid.size());
+// 1D Yee curl(B) on E locations: curl(B)=(0,-dBz/dx,dBy/dx).
+inline YeeField curl_magnetic_to_electric(const PeriodicGrid& grid, const YeeField& magnetic) {
+    magnetic.validate_size(grid.size(), "magnetic field arrays must match grid size");
+    const double dx = grid.spacing().x;
+    YeeField result(grid.size());
     for (int i = 0; i < grid.cells[0]; ++i) {
-        for (int j = 0; j < grid.cells[1]; ++j) {
-            const std::size_t c = grid.index(i, j, 0);
-            const Vec3 center = field[c];
-            const Vec3 xp = field[grid.index(i + 1, j, 0)];
-            const Vec3 xm = field[grid.index(i - 1, j, 0)];
-            const Vec3 yp = field[grid.index(i, j + 1, 0)];
-            const Vec3 ym = field[grid.index(i, j - 1, 0)];
-            const Vec3 lap_x = multiply(add(add(xp, xm), multiply(center, -2.0)),
-                                        1.0 / (dx.x * dx.x));
-            const Vec3 lap_y = multiply(add(add(yp, ym), multiply(center, -2.0)),
-                                        1.0 / (dx.y * dx.y));
-            result[c] = add(lap_x, lap_y);
-        }
+        const std::size_t c = grid.index(i, 0, 0);
+        const std::size_t previous = grid.index(i - 1, 0, 0);
+        result.x[c] = 0.0;
+        result.y[c] = -(magnetic.z[c] - magnetic.z[previous]) / dx;
+        result.z[c] = (magnetic.y[c] - magnetic.y[previous]) / dx;
+    }
+    return result;
+}
+
+// Centered second derivative on each component's own periodic Yee sub-lattice.
+inline YeeField laplacian_electric_locations(const PeriodicGrid& grid, const YeeField& field) {
+    field.validate_size(grid.size(), "field arrays must match grid size");
+    const double dx2 = grid.spacing().x * grid.spacing().x;
+    YeeField result(grid.size());
+    for (int i = 0; i < grid.cells[0]; ++i) {
+        const std::size_t c = grid.index(i, 0, 0);
+        const std::size_t next = grid.index(i + 1, 0, 0);
+        const std::size_t previous = grid.index(i - 1, 0, 0);
+        result.x[c] = (field.x[next] - 2.0 * field.x[c] + field.x[previous]) / dx2;
+        result.y[c] = (field.y[next] - 2.0 * field.y[c] + field.y[previous]) / dx2;
+        result.z[c] = (field.z[next] - 2.0 * field.z[c] + field.z[previous]) / dx2;
+    }
+    return result;
+}
+
+// Gradient of a node-centered scalar evaluated at E locations. Only d/dx is
+// nonzero; Ex lives at half cells while Ey and Ez live at nodes.
+inline YeeField gradient_nodes_to_electric(const PeriodicGrid& grid,
+                                           const std::vector<double>& field) {
+    if (field.size() != grid.size()) {
+        throw std::invalid_argument("node scalar count does not match grid size");
+    }
+    YeeField result(grid.size());
+    for (int i = 0; i < grid.cells[0]; ++i) {
+        const std::size_t c = grid.index(i, 0, 0);
+        const std::size_t next = grid.index(i + 1, 0, 0);
+        result.x[c] = (field[next] - field[c]) / grid.spacing().x;
+        result.y[c] = 0.0;
+        result.z[c] = 0.0;
     }
     return result;
 }

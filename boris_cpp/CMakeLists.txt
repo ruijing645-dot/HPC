@@ -38,3 +38,10 @@ foreach(test_file IN LISTS BORIS_NOTEBOOK_TESTS)
         ENVIRONMENT "BORIS_MODULE_DIR=$<TARGET_FILE_DIR:boris_cpp>"
     )
 endforeach()
+
+# Exercise staggered interpolation and the complete predictor/corrector path.
+add_test(NAME test_yee_simulation COMMAND ${Python3_EXECUTABLE}
+    "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_yee.py")
+set_tests_properties(test_yee_simulation PROPERTIES
+    ENVIRONMENT "BORIS_MODULE_DIR=$<TARGET_FILE_DIR:boris_cpp>"
+)

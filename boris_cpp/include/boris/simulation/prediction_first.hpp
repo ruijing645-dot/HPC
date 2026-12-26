@@ -13,9 +13,8 @@ inline PredictionResult predict_first(const PeriodicGrid& grid, const Prediction
                                       double dt,
                                       const SimulationConstants& constants = default_constants) {
     if (!(dt > 0.0)) throw std::invalid_argument("timestep must be positive");
-    if (input.electric.size() != grid.size() || input.magnetic.size() != grid.size()) {
-        throw std::invalid_argument("electric and magnetic arrays must match grid size");
-    }
+    input.electric.validate_size(grid.size(), "electric field arrays must match grid size");
+    input.magnetic.validate_size(grid.size(), "magnetic field arrays must match grid size");
 
     PredictionResult result;
     DepositedMoments old_moments = deposit_particle_moments(grid, input.particles);
@@ -27,14 +26,18 @@ inline PredictionResult predict_first(const PeriodicGrid& grid, const Prediction
         if (!(density > 0.0)) density = density_floor;
 
     result.magnetic_next = faraday(grid, input.magnetic, input.electric, dt);
-    const std::vector<Vec3> electric_next =
+    const YeeField electric_next =
         compute_electric(grid, result.magnetic_next, old_moments.density,
                          old_moments.bulk_velocity, constants);
-    result.electric_half.resize(grid.size());
-    std::vector<Vec3> magnetic_half(grid.size());
+    result.electric_half = YeeField(grid.size());
+    YeeField magnetic_half(grid.size());
     for (std::size_t cell = 0; cell < grid.size(); ++cell) {
-        result.electric_half[cell] = multiply(add(input.electric[cell], electric_next[cell]), 0.5);
-        magnetic_half[cell] = multiply(add(input.magnetic[cell], result.magnetic_next[cell]), 0.5);
+        result.electric_half.x[cell] = 0.5 * (input.electric.x[cell] + electric_next.x[cell]);
+        result.electric_half.y[cell] = 0.5 * (input.electric.y[cell] + electric_next.y[cell]);
+        result.electric_half.z[cell] = 0.5 * (input.electric.z[cell] + electric_next.z[cell]);
+        magnetic_half.x[cell] = 0.5 * (input.magnetic.x[cell] + result.magnetic_next.x[cell]);
+        magnetic_half.y[cell] = 0.5 * (input.magnetic.y[cell] + result.magnetic_next.y[cell]);
+        magnetic_half.z[cell] = 0.5 * (input.magnetic.z[cell] + result.magnetic_next.z[cell]);
     }
 
     result.particles_next = input.particles;
@@ -42,12 +45,14 @@ inline PredictionResult predict_first(const PeriodicGrid& grid, const Prediction
         if (!particle.alive) continue;
         const Vec3 old_position = particle.position;
         Vec3 half_position = add(old_position, multiply(particle.velocity, 0.5 * dt));
+        half_position.y = old_position.y;
         half_position.z = old_position.z;
         half_position = grid.wrap_position(half_position);
-        const Vec3 electric = interpolate_cic(grid, result.electric_half, half_position);
-        const Vec3 magnetic = interpolate_cic(grid, magnetic_half, half_position);
+        const Vec3 electric = interpolate_electric_cic(grid, result.electric_half, half_position);
+        const Vec3 magnetic = interpolate_magnetic_cic(grid, magnetic_half, half_position);
         push(particle, dt, electric, magnetic);
         Vec3 next_position = add(old_position, multiply(particle.velocity, dt));
+        next_position.y = old_position.y;
         next_position.z = old_position.z;
         particle.position = grid.wrap_position(next_position);
     }

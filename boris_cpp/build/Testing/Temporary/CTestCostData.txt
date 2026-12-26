@@ -1,8 +1,9 @@
 python_boris_tests 9 0.0118341
-test_01_boris_pusher 12 0.392949
-test_02_grid_field_push 12 0.32997
-test_03_cic 13 0.318411
-test_04_prediction_first 13 0.320963
-test_05_prediction_second 13 0.315958
-test_06_correction 13 0.337549
+test_01_boris_pusher 20 0.236868
+test_02_grid_field_push 21 0.19648
+test_03_cic 21 0.197953
+test_04_prediction_first 20 0.211647
+test_05_prediction_second 20 0.206114
+test_06_correction 20 0.211881
+test_yee_simulation 6 0.00664627
 ---

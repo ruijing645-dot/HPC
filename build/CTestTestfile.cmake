@@ -16,3 +16,5 @@ add_test([=[test_05_prediction_second]=] "/home/ruijing/.venv/bin/python3" "-m" 
 set_tests_properties([=[test_05_prediction_second]=] PROPERTIES  ENVIRONMENT "BORIS_MODULE_DIR=/home/ruijing/M2/HPC/build" _BACKTRACE_TRIPLES "/home/ruijing/M2/HPC/boris_cpp/CMakeLists.txt;35;add_test;/home/ruijing/M2/HPC/boris_cpp/CMakeLists.txt;0;")
 add_test([=[test_06_correction]=] "/home/ruijing/.venv/bin/python3" "-m" "nbconvert" "--to" "notebook" "--execute" "--stdout" "/home/ruijing/M2/HPC/boris_cpp/tests/test_06_correction.ipynb")
 set_tests_properties([=[test_06_correction]=] PROPERTIES  ENVIRONMENT "BORIS_MODULE_DIR=/home/ruijing/M2/HPC/build" _BACKTRACE_TRIPLES "/home/ruijing/M2/HPC/boris_cpp/CMakeLists.txt;35;add_test;/home/ruijing/M2/HPC/boris_cpp/CMakeLists.txt;0;")
+add_test([=[test_yee_simulation]=] "/home/ruijing/.venv/bin/python3" "/home/ruijing/M2/HPC/boris_cpp/tests/test_yee.py")
+set_tests_properties([=[test_yee_simulation]=] PROPERTIES  ENVIRONMENT "BORIS_MODULE_DIR=/home/ruijing/M2/HPC/build" _BACKTRACE_TRIPLES "/home/ruijing/M2/HPC/boris_cpp/CMakeLists.txt;43;add_test;/home/ruijing/M2/HPC/boris_cpp/CMakeLists.txt;0;")

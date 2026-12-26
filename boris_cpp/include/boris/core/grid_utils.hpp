@@ -25,7 +25,7 @@ struct PeriodicGrid {
         cells[2] = 1;
     }
 
-    std::size_t size() const {
+    std::size_t size() const { 
         return static_cast<std::size_t>(cells[0]) * cells[1] * cells[2];
     }
 

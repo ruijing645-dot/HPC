@@ -2,6 +2,7 @@
 #include <pybind11/stl.h>
 
 #include "boris/core/grid_utils.hpp"
+#include "boris/core/yee_field.hpp"
 #include "boris/mechanisms/boris.hpp"
 #include "boris/mechanisms/cic.hpp"
 #include "boris/simulation/correction.hpp"
@@ -16,7 +17,7 @@
 namespace py = pybind11;
 
 PYBIND11_MODULE(boris_cpp, module) {
-    module.doc() = "2D3V Boris particle pusher with an x-y periodic grid";
+    module.doc() = "2D3V Boris particle pusher with a periodic Yee grid";
 
     py::class_<boris::Vec3>(module, "Vec3")
         .def(py::init<double, double, double>())
@@ -58,26 +59,44 @@ PYBIND11_MODULE(boris_cpp, module) {
                py::arg("particle"), py::arg("dt"), py::arg("electric"), py::arg("magnetic"));
     module.def("norm", &boris::norm);
 
-    py::class_<boris::PeriodicGrid>(module, "PeriodicGrid")
+    py::class_<boris::YeeGrid>(module, "YeeGrid")
         .def(py::init<boris::Vec3, boris::Vec3, std::array<int, 3>>(), py::arg("origin"),
              py::arg("extent"), py::arg("cells"))
-        .def_readonly("origin", &boris::PeriodicGrid::origin)
-        .def_readonly("extent", &boris::PeriodicGrid::extent)
-        .def_readonly("cells", &boris::PeriodicGrid::cells)
-        .def("size", &boris::PeriodicGrid::size)
-        .def("spacing", &boris::PeriodicGrid::spacing)
-        .def("wrap_index", &boris::PeriodicGrid::wrap_index, py::arg("index"), py::arg("count"))
-        .def("index", &boris::PeriodicGrid::index, py::arg("i"), py::arg("j"), py::arg("k"))
-        .def("wrap_position", &boris::PeriodicGrid::wrap_position, py::arg("position"));
+        .def_readonly("origin", &boris::YeeGrid::origin)
+        .def_readonly("extent", &boris::YeeGrid::extent)
+        .def_readonly("cells", &boris::YeeGrid::cells)
+        .def("size", &boris::YeeGrid::size)
+        .def("spacing", &boris::YeeGrid::spacing)
+        .def("wrap_index", &boris::YeeGrid::wrap_index, py::arg("index"), py::arg("count"))
+        .def("index", &boris::YeeGrid::index, py::arg("i"), py::arg("j"), py::arg("k"))
+        .def("wrap_position", &boris::YeeGrid::wrap_position, py::arg("position"));
+    module.attr("PeriodicGrid") = module.attr("YeeGrid");
     py::class_<boris::CicPointWeight>(module, "CicPointWeight")
         .def_readonly("cell", &boris::CicPointWeight::cell)
         .def_readonly("weight", &boris::CicPointWeight::weight);
+    py::class_<boris::YeeField>(module, "YeeField")
+        .def(py::init<>())
+        .def(py::init<std::size_t>())
+        .def_readwrite("x", &boris::YeeField::x)
+        .def_readwrite("y", &boris::YeeField::y)
+        .def_readwrite("z", &boris::YeeField::z)
+        .def("size", &boris::YeeField::size);
+    module.def("cic_node_weights", &boris::cic_node_weights, py::arg("grid"), py::arg("position"));
     module.def("cic_weights", &boris::cic_weights, py::arg("grid"), py::arg("position"));
     module.def("interpolate_cic", &boris::interpolate_cic, py::arg("grid"), py::arg("values"),
                py::arg("position"));
-    module.def("curl_periodic", &boris::curl_periodic, py::arg("grid"), py::arg("field"));
-    module.def("laplacian_periodic", &boris::laplacian_periodic, py::arg("grid"),
-               py::arg("field"));
+    module.def("cic_weights_at", &boris::cic_weights_at, py::arg("grid"), py::arg("position"),
+               py::arg("offset_x"));
+    module.def("interpolate_electric_cic", &boris::interpolate_electric_cic, py::arg("grid"),
+               py::arg("electric"), py::arg("position"));
+    module.def("interpolate_magnetic_cic", &boris::interpolate_magnetic_cic, py::arg("grid"),
+               py::arg("magnetic"), py::arg("position"));
+    module.def("curl_electric_to_magnetic", &boris::curl_electric_to_magnetic,
+               py::arg("grid"), py::arg("electric"));
+    module.def("curl_magnetic_to_electric", &boris::curl_magnetic_to_electric,
+               py::arg("grid"), py::arg("magnetic"));
+    module.def("laplacian_electric_locations", &boris::laplacian_electric_locations,
+               py::arg("grid"), py::arg("field"));
     module.def("faraday", &boris::faraday,
                py::arg("grid"), py::arg("magnetic"), py::arg("electric"), py::arg("dt"));
     py::class_<boris::SimulationConstants>(module, "SimulationConstants")
@@ -110,7 +129,8 @@ PYBIND11_MODULE(boris_cpp, module) {
         .def_readwrite("electric_half", &boris::CorrectionInput::electric_half)
         .def_readwrite("density", &boris::CorrectionInput::density)
         .def_readwrite("bulk_velocity", &boris::CorrectionInput::bulk_velocity)
-        .def_readwrite("electron_pressure", &boris::CorrectionInput::electron_pressure);
+        .def_readwrite("electron_pressure_gradient",
+                       &boris::CorrectionInput::electron_pressure_gradient);
     py::class_<boris::CorrectionResult>(module, "CorrectionResult")
         .def_readonly("magnetic", &boris::CorrectionResult::magnetic)
         .def_readonly("electric", &boris::CorrectionResult::electric);
