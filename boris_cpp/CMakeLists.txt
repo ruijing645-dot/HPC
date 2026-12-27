@@ -47,6 +47,12 @@ set_tests_properties(test_yee_simulation PROPERTIES
     ENVIRONMENT "BORIS_MODULE_DIR=$<TARGET_FILE_DIR:boris_cpp>"
 )
 
+add_test(NAME test_08_magnetic_pulse_diffusion COMMAND ${Python3_EXECUTABLE}
+    "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_08_magnetic_pulse_diffusion.py")
+set_tests_properties(test_08_magnetic_pulse_diffusion PROPERTIES
+    ENVIRONMENT "BORIS_MODULE_DIR=$<TARGET_FILE_DIR:boris_cpp>"
+)
+
 # Run the registered CTest suite as part of the default build.
 add_custom_target(run_tests ALL
     COMMAND ${CMAKE_CTEST_COMMAND} --output-on-failure

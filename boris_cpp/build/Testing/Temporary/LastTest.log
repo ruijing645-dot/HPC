@@ -1,10 +1,10 @@
-Start testing: Dec 26 15:12 CET
+Start testing: Dec 26 22:24 CET
 ----------------------------------------------------------
-1/8 Testing: test_01_boris_pusher
-1/8 Test: test_01_boris_pusher
+1/9 Testing: test_01_boris_pusher
+1/9 Test: test_01_boris_pusher
 Command: "/home/ruijing/.venv/bin/python3" "-m" "nbconvert" "--to" "notebook" "--execute" "--stdout" "/home/ruijing/M2/HPC/boris_cpp/tests/test_01_boris_pusher.ipynb"
 Directory: /home/ruijing/M2/HPC/boris_cpp/build
-"test_01_boris_pusher" start time: Dec 26 15:12 CET
+"test_01_boris_pusher" start time: Dec 26 22:24 CET
 Output:
 ----------------------------------------------------------
 [NbConvertApp] Converting notebook /home/ruijing/M2/HPC/boris_cpp/tests/test_01_boris_pusher.ipynb to notebook
@@ -27,10 +27,10 @@ Output:
    "id": "abf884fb",
    "metadata": {
     "execution": {
-     "iopub.execute_input": "2026-12-26T14:12:45.200500Z",
-     "iopub.status.busy": "2026-12-26T14:12:45.200243Z",
-     "iopub.status.idle": "2026-12-26T14:12:45.942881Z",
-     "shell.execute_reply": "2026-12-26T14:12:45.940859Z"
+     "iopub.execute_input": "2026-12-26T21:24:37.641998Z",
+     "iopub.status.busy": "2026-12-26T21:24:37.641747Z",
+     "iopub.status.idle": "2026-12-26T21:24:38.635519Z",
+     "shell.execute_reply": "2026-12-26T21:24:38.634001Z"
     }
    },
    "outputs": [],
@@ -56,10 +56,10 @@ Output:
    "id": "82425fb5",
    "metadata": {
     "execution": {
-     "iopub.execute_input": "2026-12-26T14:12:45.946052Z",
-     "iopub.status.busy": "2026-12-26T14:12:45.945691Z",
-     "iopub.status.idle": "2026-12-26T14:12:46.354040Z",
-     "shell.execute_reply": "2026-12-26T14:12:46.352182Z"
+     "iopub.execute_input": "2026-12-26T21:24:38.638480Z",
+     "iopub.status.busy": "2026-12-26T21:24:38.638112Z",
+     "iopub.status.idle": "2026-12-26T21:24:39.154637Z",
+     "shell.execute_reply": "2026-12-26T21:24:39.152809Z"
     }
    },
    "outputs": [
@@ -143,10 +143,10 @@ Output:
    "id": "1e99281c",
    "metadata": {
     "execution": {
-     "iopub.execute_input": "2026-12-26T14:12:46.356790Z",
-     "iopub.status.busy": "2026-12-26T14:12:46.356466Z",
-     "iopub.status.idle": "2026-12-26T14:12:46.362824Z",
-     "shell.execute_reply": "2026-12-26T14:12:46.360711Z"
+     "iopub.execute_input": "2026-12-26T21:24:39.158213Z",
+     "iopub.status.busy": "2026-12-26T21:24:39.157848Z",
+     "iopub.status.idle": "2026-12-26T21:24:39.166550Z",
+     "shell.execute_reply": "2026-12-26T21:24:39.164463Z"
     }
    },
    "outputs": [],
@@ -174,10 +174,10 @@ Output:
    "id": "6e540bb2",
    "metadata": {
     "execution": {
-     "iopub.execute_input": "2026-12-26T14:12:46.365586Z",
-     "iopub.status.busy": "2026-12-26T14:12:46.365301Z",
-     "iopub.status.idle": "2026-12-26T14:12:46.538297Z",
-     "shell.execute_reply": "2026-12-26T14:12:46.536578Z"
+     "iopub.execute_input": "2026-12-26T21:24:39.170076Z",
+     "iopub.status.busy": "2026-12-26T21:24:39.169726Z",
+     "iopub.status.idle": "2026-12-26T21:24:39.355410Z",
+     "shell.execute_reply": "2026-12-26T21:24:39.353667Z"
     }
    },
    "outputs": [
@@ -272,18 +272,18 @@ Output:
  "nbformat_minor": 5
 }
 <end of output>
-Test time =   5.19 sec
+Test time =   7.21 sec
 ----------------------------------------------------------
 Test Passed.
-"test_01_boris_pusher" end time: Dec 26 15:12 CET
-"test_01_boris_pusher" time elapsed: 00:00:05
+"test_01_boris_pusher" end time: Dec 26 22:24 CET
+"test_01_boris_pusher" time elapsed: 00:00:07
 ----------------------------------------------------------
 
-2/8 Testing: test_02_grid_field_push
-2/8 Test: test_02_grid_field_push
+2/9 Testing: test_02_grid_field_push
+2/9 Test: test_02_grid_field_push
 Command: "/home/ruijing/.venv/bin/python3" "-m" "nbconvert" "--to" "notebook" "--execute" "--stdout" "/home/ruijing/M2/HPC/boris_cpp/tests/test_02_grid_field_push.ipynb"
 Directory: /home/ruijing/M2/HPC/boris_cpp/build
-"test_02_grid_field_push" start time: Dec 26 15:12 CET
+"test_02_grid_field_push" start time: Dec 26 22:24 CET
 Output:
 ----------------------------------------------------------
 [NbConvertApp] Converting notebook /home/ruijing/M2/HPC/boris_cpp/tests/test_02_grid_field_push.ipynb to notebook
@@ -306,10 +306,10 @@ Output:
    "id": "0acd0f9e",
    "metadata": {
     "execution": {
-     "iopub.execute_input": "2026-12-26T14:12:49.890766Z",
-     "iopub.status.busy": "2026-12-26T14:12:49.890537Z",
-     "iopub.status.idle": "2026-12-26T14:12:50.656279Z",
-     "shell.execute_reply": "2026-12-26T14:12:50.654578Z"
+     "iopub.execute_input": "2026-12-26T21:24:43.974190Z",
+     "iopub.status.busy": "2026-12-26T21:24:43.973417Z",
+     "iopub.status.idle": "2026-12-26T21:24:45.247752Z",
+     "shell.execute_reply": "2026-12-26T21:24:45.244606Z"
     }
    },
    "outputs": [
@@ -394,18 +394,18 @@ Output:
  "nbformat_minor": 5
 }
 <end of output>
-Test time =   4.12 sec
+Test time =   6.05 sec
 ----------------------------------------------------------
 Test Passed.
-"test_02_grid_field_push" end time: Dec 26 15:12 CET
-"test_02_grid_field_push" time elapsed: 00:00:04
+"test_02_grid_field_push" end time: Dec 26 22:24 CET
+"test_02_grid_field_push" time elapsed: 00:00:06
 ----------------------------------------------------------
 
-3/8 Testing: test_03_cic
-3/8 Test: test_03_cic
+3/9 Testing: test_03_cic
+3/9 Test: test_03_cic
 Command: "/home/ruijing/.venv/bin/python3" "-m" "nbconvert" "--to" "notebook" "--execute" "--stdout" "/home/ruijing/M2/HPC/boris_cpp/tests/test_03_cic.ipynb"
 Directory: /home/ruijing/M2/HPC/boris_cpp/build
-"test_03_cic" start time: Dec 26 15:12 CET
+"test_03_cic" start time: Dec 26 22:24 CET
 Output:
 ----------------------------------------------------------
 [NbConvertApp] Converting notebook /home/ruijing/M2/HPC/boris_cpp/tests/test_03_cic.ipynb to notebook
@@ -428,10 +428,10 @@ Output:
    "id": "683b11c4",
    "metadata": {
     "execution": {
-     "iopub.execute_input": "2026-12-26T14:12:54.285613Z",
-     "iopub.status.busy": "2026-12-26T14:12:54.285317Z",
-     "iopub.status.idle": "2026-12-26T14:12:55.177605Z",
-     "shell.execute_reply": "2026-12-26T14:12:55.176000Z"
+     "iopub.execute_input": "2026-12-26T21:24:49.599704Z",
+     "iopub.status.busy": "2026-12-26T21:24:49.599354Z",
+     "iopub.status.idle": "2026-12-26T21:24:51.021518Z",
+     "shell.execute_reply": "2026-12-26T21:24:51.018301Z"
     }
    },
    "outputs": [
@@ -519,18 +519,18 @@ Output:
  "nbformat_minor": 5
 }
 <end of output>
-Test time =   4.50 sec
+Test time =   5.64 sec
 ----------------------------------------------------------
 Test Passed.
-"test_03_cic" end time: Dec 26 15:12 CET
-"test_03_cic" time elapsed: 00:00:04
+"test_03_cic" end time: Dec 26 22:24 CET
+"test_03_cic" time elapsed: 00:00:05
 ----------------------------------------------------------
 
-4/8 Testing: test_04_prediction_first
-4/8 Test: test_04_prediction_first
+4/9 Testing: test_04_prediction_first
+4/9 Test: test_04_prediction_first
 Command: "/home/ruijing/.venv/bin/python3" "-m" "nbconvert" "--to" "notebook" "--execute" "--stdout" "/home/ruijing/M2/HPC/boris_cpp/tests/test_04_prediction_first.ipynb"
 Directory: /home/ruijing/M2/HPC/boris_cpp/build
-"test_04_prediction_first" start time: Dec 26 15:12 CET
+"test_04_prediction_first" start time: Dec 26 22:24 CET
 Output:
 ----------------------------------------------------------
 [NbConvertApp] Converting notebook /home/ruijing/M2/HPC/boris_cpp/tests/test_04_prediction_first.ipynb to notebook
@@ -553,10 +553,10 @@ Output:
    "id": "a8a5f5e5",
    "metadata": {
     "execution": {
-     "iopub.execute_input": "2026-12-26T14:12:58.616463Z",
-     "iopub.status.busy": "2026-12-26T14:12:58.616206Z",
-     "iopub.status.idle": "2026-12-26T14:12:59.549555Z",
-     "shell.execute_reply": "2026-12-26T14:12:59.547472Z"
+     "iopub.execute_input": "2026-12-26T21:24:54.912160Z",
+     "iopub.status.busy": "2026-12-26T21:24:54.911896Z",
+     "iopub.status.idle": "2026-12-26T21:24:56.329722Z",
+     "shell.execute_reply": "2026-12-26T21:24:56.328261Z"
     }
    },
    "outputs": [
@@ -640,18 +640,18 @@ Output:
  "nbformat_minor": 5
 }
 <end of output>
-Test time =   4.39 sec
+Test time =   5.38 sec
 ----------------------------------------------------------
 Test Passed.
-"test_04_prediction_first" end time: Dec 26 15:13 CET
-"test_04_prediction_first" time elapsed: 00:00:04
+"test_04_prediction_first" end time: Dec 26 22:24 CET
+"test_04_prediction_first" time elapsed: 00:00:05
 ----------------------------------------------------------
 
-5/8 Testing: test_05_prediction_second
-5/8 Test: test_05_prediction_second
+5/9 Testing: test_05_prediction_second
+5/9 Test: test_05_prediction_second
 Command: "/home/ruijing/.venv/bin/python3" "-m" "nbconvert" "--to" "notebook" "--execute" "--stdout" "/home/ruijing/M2/HPC/boris_cpp/tests/test_05_prediction_second.ipynb"
 Directory: /home/ruijing/M2/HPC/boris_cpp/build
-"test_05_prediction_second" start time: Dec 26 15:13 CET
+"test_05_prediction_second" start time: Dec 26 22:24 CET
 Output:
 ----------------------------------------------------------
 [NbConvertApp] Converting notebook /home/ruijing/M2/HPC/boris_cpp/tests/test_05_prediction_second.ipynb to notebook
@@ -674,10 +674,10 @@ Output:
    "id": "2a2666ec",
    "metadata": {
     "execution": {
-     "iopub.execute_input": "2026-12-26T14:13:02.869591Z",
-     "iopub.status.busy": "2026-12-26T14:13:02.869330Z",
-     "iopub.status.idle": "2026-12-26T14:13:03.679100Z",
-     "shell.execute_reply": "2026-12-26T14:13:03.677482Z"
+     "iopub.execute_input": "2026-12-26T21:25:00.205238Z",
+     "iopub.status.busy": "2026-12-26T21:25:00.204977Z",
+     "iopub.status.idle": "2026-12-26T21:25:01.176796Z",
+     "shell.execute_reply": "2026-12-26T21:25:01.174421Z"
     }
    },
    "outputs": [
@@ -760,18 +760,18 @@ Output:
  "nbformat_minor": 5
 }
 <end of output>
-Test time =   4.12 sec
+Test time =   4.79 sec
 ----------------------------------------------------------
 Test Passed.
-"test_05_prediction_second" end time: Dec 26 15:13 CET
+"test_05_prediction_second" end time: Dec 26 22:25 CET
 "test_05_prediction_second" time elapsed: 00:00:04
 ----------------------------------------------------------
 
-6/8 Testing: test_06_correction
-6/8 Test: test_06_correction
+6/9 Testing: test_06_correction
+6/9 Test: test_06_correction
 Command: "/home/ruijing/.venv/bin/python3" "-m" "nbconvert" "--to" "notebook" "--execute" "--stdout" "/home/ruijing/M2/HPC/boris_cpp/tests/test_06_correction.ipynb"
 Directory: /home/ruijing/M2/HPC/boris_cpp/build
-"test_06_correction" start time: Dec 26 15:13 CET
+"test_06_correction" start time: Dec 26 22:25 CET
 Output:
 ----------------------------------------------------------
 [NbConvertApp] Converting notebook /home/ruijing/M2/HPC/boris_cpp/tests/test_06_correction.ipynb to notebook
@@ -794,10 +794,10 @@ Output:
    "id": "c9edaabf",
    "metadata": {
     "execution": {
-     "iopub.execute_input": "2026-12-26T14:13:06.961005Z",
-     "iopub.status.busy": "2026-12-26T14:13:06.960745Z",
-     "iopub.status.idle": "2026-12-26T14:13:08.029930Z",
-     "shell.execute_reply": "2026-12-26T14:13:08.028142Z"
+     "iopub.execute_input": "2026-12-26T21:25:04.934683Z",
+     "iopub.status.busy": "2026-12-26T21:25:04.934042Z",
+     "iopub.status.idle": "2026-12-26T21:25:06.282937Z",
+     "shell.execute_reply": "2026-12-26T21:25:06.280779Z"
     }
    },
    "outputs": [
@@ -897,18 +897,18 @@ Output:
  "nbformat_minor": 5
 }
 <end of output>
-Test time =   4.37 sec
+Test time =   5.05 sec
 ----------------------------------------------------------
 Test Passed.
-"test_06_correction" end time: Dec 26 15:13 CET
-"test_06_correction" time elapsed: 00:00:04
+"test_06_correction" end time: Dec 26 22:25 CET
+"test_06_correction" time elapsed: 00:00:05
 ----------------------------------------------------------
 
-7/8 Testing: test_07_uniform_plasma_setup
-7/8 Test: test_07_uniform_plasma_setup
+7/9 Testing: test_07_uniform_plasma_setup
+7/9 Test: test_07_uniform_plasma_setup
 Command: "/home/ruijing/.venv/bin/python3" "-m" "nbconvert" "--to" "notebook" "--execute" "--stdout" "/home/ruijing/M2/HPC/boris_cpp/tests/test_07_uniform_plasma_setup.ipynb"
 Directory: /home/ruijing/M2/HPC/boris_cpp/build
-"test_07_uniform_plasma_setup" start time: Dec 26 15:13 CET
+"test_07_uniform_plasma_setup" start time: Dec 26 22:25 CET
 Output:
 ----------------------------------------------------------
 [NbConvertApp] Converting notebook /home/ruijing/M2/HPC/boris_cpp/tests/test_07_uniform_plasma_setup.ipynb to notebook
@@ -933,10 +933,10 @@ Output:
    "id": "parameters",
    "metadata": {
     "execution": {
-     "iopub.execute_input": "2026-12-26T14:13:11.333767Z",
-     "iopub.status.busy": "2026-12-26T14:13:11.333488Z",
-     "iopub.status.idle": "2026-12-26T14:13:11.835351Z",
-     "shell.execute_reply": "2026-12-26T14:13:11.833812Z"
+     "iopub.execute_input": "2026-12-26T21:25:10.034074Z",
+     "iopub.status.busy": "2026-12-26T21:25:10.033766Z",
+     "iopub.status.idle": "2026-12-26T21:25:10.860256Z",
+     "shell.execute_reply": "2026-12-26T21:25:10.857067Z"
     }
    },
    "outputs": [],
@@ -985,10 +985,10 @@ Output:
    "id": "initialize",
    "metadata": {
     "execution": {
-     "iopub.execute_input": "2026-12-26T14:13:11.838314Z",
-     "iopub.status.busy": "2026-12-26T14:13:11.837952Z",
-     "iopub.status.idle": "2026-12-26T14:13:11.855223Z",
-     "shell.execute_reply": "2026-12-26T14:13:11.853624Z"
+     "iopub.execute_input": "2026-12-26T21:25:10.865641Z",
+     "iopub.status.busy": "2026-12-26T21:25:10.865245Z",
+     "iopub.status.idle": "2026-12-26T21:25:10.885137Z",
+     "shell.execute_reply": "2026-12-26T21:25:10.883341Z"
     }
    },
    "outputs": [
@@ -1046,10 +1046,10 @@ Output:
    "id": "run-analysis",
    "metadata": {
     "execution": {
-     "iopub.execute_input": "2026-12-26T14:13:11.857958Z",
-     "iopub.status.busy": "2026-12-26T14:13:11.857701Z",
-     "iopub.status.idle": "2026-12-26T14:13:27.871858Z",
-     "shell.execute_reply": "2026-12-26T14:13:27.870217Z"
+     "iopub.execute_input": "2026-12-26T21:25:10.887962Z",
+     "iopub.status.busy": "2026-12-26T21:25:10.887646Z",
+     "iopub.status.idle": "2026-12-26T21:25:28.582149Z",
+     "shell.execute_reply": "2026-12-26T21:25:28.579934Z"
     }
    },
    "outputs": [
@@ -1130,27 +1130,43 @@ Output:
  "nbformat_minor": 5
 }
 <end of output>
-Test time =  19.83 sec
+Test time =  22.31 sec
 ----------------------------------------------------------
 Test Passed.
-"test_07_uniform_plasma_setup" end time: Dec 26 15:13 CET
-"test_07_uniform_plasma_setup" time elapsed: 00:00:19
+"test_07_uniform_plasma_setup" end time: Dec 26 22:25 CET
+"test_07_uniform_plasma_setup" time elapsed: 00:00:22
 ----------------------------------------------------------
 
-8/8 Testing: test_yee_simulation
-8/8 Test: test_yee_simulation
+8/9 Testing: test_yee_simulation
+8/9 Test: test_yee_simulation
 Command: "/home/ruijing/.venv/bin/python3" "/home/ruijing/M2/HPC/boris_cpp/tests/test_yee.py"
 Directory: /home/ruijing/M2/HPC/boris_cpp/build
-"test_yee_simulation" start time: Dec 26 15:13 CET
+"test_yee_simulation" start time: Dec 26 22:25 CET
 Output:
 ----------------------------------------------------------
 1D3V Yee staggering, CIC, curl/Faraday, predictors, and correction passed.
 <end of output>
-Test time =   0.04 sec
+Test time =   0.06 sec
 ----------------------------------------------------------
 Test Passed.
-"test_yee_simulation" end time: Dec 26 15:13 CET
+"test_yee_simulation" end time: Dec 26 22:25 CET
 "test_yee_simulation" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-End testing: Dec 26 15:13 CET
+9/9 Testing: test_08_magnetic_pulse_diffusion
+9/9 Test: test_08_magnetic_pulse_diffusion
+Command: "/home/ruijing/.venv/bin/python3" "/home/ruijing/M2/HPC/boris_cpp/tests/test_08_magnetic_pulse_diffusion.py"
+Directory: /home/ruijing/M2/HPC/boris_cpp/build
+"test_08_magnetic_pulse_diffusion" start time: Dec 26 22:25 CET
+Output:
+----------------------------------------------------------
+Localized magnetic-pulse diffusion passed: measured amplitude=0.0033505718, diffusion prediction=0.0033448858, relative error=0.170%
+<end of output>
+Test time =   0.26 sec
+----------------------------------------------------------
+Test Passed.
+"test_08_magnetic_pulse_diffusion" end time: Dec 26 22:25 CET
+"test_08_magnetic_pulse_diffusion" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 26 22:25 CET

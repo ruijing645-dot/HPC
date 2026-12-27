@@ -20,3 +20,5 @@ add_test([=[test_07_uniform_plasma_setup]=] "/home/ruijing/.venv/bin/python3" "-
 set_tests_properties([=[test_07_uniform_plasma_setup]=] PROPERTIES  ENVIRONMENT "BORIS_MODULE_DIR=/home/ruijing/M2/HPC/boris_cpp/build" _BACKTRACE_TRIPLES "/home/ruijing/M2/HPC/boris_cpp/CMakeLists.txt;36;add_test;/home/ruijing/M2/HPC/boris_cpp/CMakeLists.txt;0;")
 add_test([=[test_yee_simulation]=] "/home/ruijing/.venv/bin/python3" "/home/ruijing/M2/HPC/boris_cpp/tests/test_yee.py")
 set_tests_properties([=[test_yee_simulation]=] PROPERTIES  ENVIRONMENT "BORIS_MODULE_DIR=/home/ruijing/M2/HPC/boris_cpp/build" _BACKTRACE_TRIPLES "/home/ruijing/M2/HPC/boris_cpp/CMakeLists.txt;44;add_test;/home/ruijing/M2/HPC/boris_cpp/CMakeLists.txt;0;")
+add_test([=[test_08_magnetic_pulse_diffusion]=] "/home/ruijing/.venv/bin/python3" "/home/ruijing/M2/HPC/boris_cpp/tests/test_08_magnetic_pulse_diffusion.py")
+set_tests_properties([=[test_08_magnetic_pulse_diffusion]=] PROPERTIES  ENVIRONMENT "BORIS_MODULE_DIR=/home/ruijing/M2/HPC/boris_cpp/build" _BACKTRACE_TRIPLES "/home/ruijing/M2/HPC/boris_cpp/CMakeLists.txt;50;add_test;/home/ruijing/M2/HPC/boris_cpp/CMakeLists.txt;0;")
