@@ -6,6 +6,6 @@ test_04_prediction_first 24 0.22411
 test_05_prediction_second 25 0.19579
 test_06_correction 24 0.210578
 test_yee_simulation 10 0.00578222
-test_07_uniform_plasma_setup 6 3.71797
+test_07_uniform_plasma_setup 7 3.05709
 test_08_magnetic_pulse_diffusion 3 0.0856074
 ---
