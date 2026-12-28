@@ -133,7 +133,8 @@
 					"source" : ".",
 					"targetIndexes" : 
 					[
-						0
+						0,
+						1
 					]
 				}
 			],
@@ -165,7 +166,8 @@
 					"name" : "boris_cpp",
 					"targetIndexes" : 
 					[
-						0
+						0,
+						1
 					]
 				}
 			],
@@ -176,6 +178,13 @@
 					"id" : "boris_cpp::@6890427a1f51a3e7e1df",
 					"jsonFile" : "target-boris_cpp-Debug-e619955bc367c29d45c3.json",
 					"name" : "boris_cpp",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "run_tests::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-run_tests-Debug-26478eb0ed18663c3bf6.json",
+					"name" : "run_tests",
 					"projectIndex" : 0
 				}
 			]
