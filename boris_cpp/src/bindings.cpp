@@ -18,7 +18,7 @@
 namespace py = pybind11;
 
 PYBIND11_MODULE(boris_cpp, module) {
-    module.doc() = "2D3V Boris particle pusher with a periodic Yee grid";
+    module.doc() = "1D3V Boris particle pusher with a periodic Yee grid";
 
     py::class_<boris::Vec3>(module, "Vec3")
         .def(py::init<double, double, double>())
